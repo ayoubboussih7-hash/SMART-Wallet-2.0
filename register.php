@@ -58,8 +58,7 @@ if ($_SERVER ["REQUEST_METHOD"] === "POST"){
                     name="full_name"
                     placeholder="Enter your full name"
                     class="w-full p-3 rounded-lg bg-white/90 outline-none focus:ring-2 focus:ring-blue-400"
-                    required
-                >
+                    required >
             </div>
             <div>
                 <label class="block text-white font-medium mb-2">Email</label>

@@ -39,3 +39,5 @@ DESCRIBE categorie;
 DESCRIBE transactions;
 
 SHOW TABLES;
+
+

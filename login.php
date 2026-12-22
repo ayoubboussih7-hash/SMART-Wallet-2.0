@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "config/db.php";
 
 $message = "";
@@ -19,6 +20,13 @@ if($_SERVER ["REQUEST_METHOD"] === "POST"){
 
     if($user && password_verify($password , $user["password"])){
         $message = "Login successful !";
+
+        $_SESSION["user_id"] = $user["id"];
+        $_SESSION["user_name"]= $user["full_name"];
+
+        header('Location: dashboard.php');
+        exit;
+
     }else {
         $message = "Email or password is incorrect.";
     }
