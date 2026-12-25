@@ -21,10 +21,31 @@ if ($_SERVER ["REQUEST_METHOD"] === "POST"){
         try {
             $stmt-> execute ([
                 ":full_name" => $full_name,
-                ":email" => $email ,
+                ":email" => $email,
                 ":password" => $hashed_password
             ]);
-            $message = "Account created successfully!";
+            $categori = [
+                ["Salary", "income"],
+                ["Freelance", "income"],
+                ["Food", "expense"],
+                ["Transport", "expense"],
+                ["Health", "expense"],
+                ["Shopping", "expense"]
+            ];
+            $categorisql = "INSERT INTO categorie (user_id, name, type)
+                    VALUES (:user_id, :name, :type)";
+            $categorystmt = $pdo->prepare($categorisql);
+
+            foreach ($categori as $categorie){
+                $categorystmt->execute([
+                    ":user_id" => $user_id,
+                    ":name" => $category[0],
+                    ":type" => $category[1]
+                ]);
+            };
+            header("location: dashboard.php");
+            exit;
+
         }catch (PDOException $e){
             $message = "this email may already be registered.";
         }

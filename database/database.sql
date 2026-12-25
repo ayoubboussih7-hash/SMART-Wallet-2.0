@@ -33,7 +33,16 @@ CREATE TABLE transactions (
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (category_id) REFERENCES categorie(id)
 );
+
+INSERT INTO categorie (user_id , name , type)
+VALUES
+(12,'Salary' , 'income'),
+(12,'food' , 'expense')
+
+
 SELECT * FROM users;
+
+SELECT * from categorie;
 DESCRIBE categorie;
 
 DESCRIBE transactions;
